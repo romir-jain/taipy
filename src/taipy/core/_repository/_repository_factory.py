@@ -9,21 +9,22 @@
 # an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the
 # specific language governing permissions and limitations under the License.
 
-from typing import Any, Optional, Union
+from abc import abstractmethod
+from importlib import util
+from typing import Type
 
-from taipy.config.config import Config
-
-from .._repository import _FileSystemRepository
+from ._repository import _AbstractRepository
 
 
 class _RepositoryFactory:
-    _REPOSITORY_MAP = {"default": _FileSystemRepository}
+    _TAIPY_ENTERPRISE_MODULE = "taipy.enterprise"
+    _TAIPY_ENTERPRISE_CORE_MODULE = _TAIPY_ENTERPRISE_MODULE + ".core"
 
     @classmethod
-    def build_repository(cls) -> Optional[Union[_FileSystemRepository, Any]]:
-        repo = cls._REPOSITORY_MAP.get(Config.global_config.repository_type)
+    @abstractmethod
+    def _build_repository(cls) -> Type[_AbstractRepository]:  # type: ignore
+        return NotImplemented
 
-        if not repo:
-            return cls._REPOSITORY_MAP.get("default")
-
-        return repo
+    @classmethod
+    def _using_enterprise(cls) -> bool:
+        return util.find_spec(cls._TAIPY_ENTERPRISE_MODULE) is not None

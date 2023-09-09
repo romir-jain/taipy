@@ -198,9 +198,16 @@ def test_chart_indexed_properties_with_arrays(gui: Gui, helpers):
     data["Montpellier 1"] = [x * (1 + (random.random() / 10)) for x in data["Montpellier"]]
     data["Montpellier 2"] = [x * (1 - (random.random() / 10)) for x in data["Montpellier"]]
 
-    ys = ["La Rochelle", "La Rochelle 1", "La Rochelle 2", "Montpellier", "Montpellier 1", "Montpellier 2"]
-    lines = [None, "dashdot", "dash", None, "dashdot", "dash"]
-    colors = [None, "blue", "blue", None, "red", "red"]
+    ys = [  # noqa: F841
+        "La Rochelle",
+        "La Rochelle 1",
+        "La Rochelle 2",
+        "Montpellier",
+        "Montpellier 1",
+        "Montpellier 2",
+    ]
+    lines = [None, "dashdot", "dash", None, "dashdot", "dash"]  # noqa: F841
+    colors = [None, "blue", "blue", None, "red", "red"]  # noqa: F841
 
     md = "<|{data}|chart|x=Date|mode=lines|y={ys}|line={lines}|color={colors}|>"
 

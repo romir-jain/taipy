@@ -16,7 +16,7 @@ from ..factory import _Factory
 
 class _ClassApiFactory(_Factory):
     @staticmethod
-    def create_element(gui, control_type: str, all_properties: t.Dict[str, str]) -> t.Tuple[str, str]:
+    def create_element(gui, control_type: str, all_properties: t.Dict[str, t.Any]) -> t.Tuple[str, str]:
         builder_html = _Factory.call_builder(gui, control_type, all_properties, True)
         if builder_html is None:
             return f"<div>INVALID SYNTAX - Control is '{control_type}'", "div"

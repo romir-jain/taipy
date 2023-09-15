@@ -13,7 +13,7 @@
 # Python environment and run:
 #     python <script>
 # -----------------------------------------------------------------------------------------
-from taipy import Gui
+from taipy.gui import Gui
 
 # Data set
 data = [
@@ -33,7 +33,7 @@ data = [
 page = """
 # Waterfall - Period levels
 
-<|{data}|type=waterfall|chart|x=0/Period|y=1/Cash Flow|measure=1/Measure|>
+<|{data}|chart|type=waterfall|x=0/Period|y=1/Cash Flow|measure=1/Measure|>
 """
 
 Gui(page).run()

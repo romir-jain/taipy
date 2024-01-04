@@ -14,8 +14,8 @@ from taipy.gui import Gui
 
 
 def test_expandable_builder_1(gui: Gui, helpers):
-    with tgb.expandable(title="Expandable section", expanded=False) as content:
-        tgb.text(value="This is an expandable section")
+    with tgb.expandable(title="Expandable section", expanded=False) as content:  # type: ignore[attr-defined]
+        tgb.text(value="This is an expandable section")  # type: ignore[attr-defined]
     expected_list = [
         "<Expandable",
         "expanded={false}",

@@ -13,7 +13,7 @@ import pytest
 
 
 @pytest.fixture(scope="function", autouse=True)
-def clean_repository(clean_argparser):
+def clean_parser(clean_argparser):
     clean_argparser()
 
     yield
